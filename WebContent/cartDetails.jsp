@@ -54,20 +54,28 @@
 			cart.removeProductFromCart(uid, pid);
 		}
 	}
+	
+	// Promo code handling
+	String promoCode = request.getParameter("promoCode");
+	double promoDiscount = 0.0;
+	if (promoCode != null && !promoCode.isEmpty()) {
+		// Example promo code logic (customize as needed)
+		if (promoCode.equals("SAVE10")) {
+			promoDiscount = 0.10; // 10% discount
+		} else if (promoCode.equals("SAVE20")) {
+			promoDiscount = 0.20; // 20% discount
+		}
+	}
 	%>
-
-
 
 	<jsp:include page="header.jsp" />
 
 	<div class="text-center"
 		style="color: green; font-size: 24px; font-weight: bold;">Cart
 		Items</div>
-	<!-- <script>document.getElementById('mycart').innerHTML='<i data-count="20" class="fa fa-shopping-cart fa-3x icon-white badge" style="background-color:#333;margin:0px;padding:0px; margin-top:5px;"></i>'</script>
- -->
+
 	<!-- Start of Product Items List -->
 	<div class="container">
-
 		<table class="table table-hover">
 			<thead
 				style="background-color: #186188; color: white; font-size: 16px; font-weight: bold;">
@@ -78,31 +86,35 @@
 					<th>Quantity</th>
 					<th>Add</th>
 					<th>Remove</th>
-					<td>Discount</td>
+					<th>Discount</th>
 					<th>Amount</th>
 				</tr>
 			</thead>
 			<tbody
 				style="background-color: white; font-size: 15px; font-weight: bold;">
 
-
-
 				<%
 				CartServiceImpl cart = new CartServiceImpl();
 				List<CartBean> cartItems = new ArrayList<CartBean>();
 				cartItems = cart.getAllCartItems(userName);
 				double totAmount = 0;
+				double totalDiscount = 0;
 				for (CartBean item : cartItems) {
-
 					String prodId = item.getProdId();
-
 					int prodQuantity = item.getQuantity();
-
 					ProductBean product = new ProductServiceImpl().getProductDetails(prodId);
-
-					double currAmount = product.getProdPrice() * prodQuantity;
-
+					
+					// Calculate quantity-based discount (10% for quantity > 3)
+					double quantityDiscount = 0;
+					if (prodQuantity > 3) {
+						quantityDiscount = product.getProdPrice() * prodQuantity * 0.10;
+					}
+					// Apply promo code discount
+					double promoItemDiscount = product.getProdPrice() * prodQuantity * promoDiscount;
+					double totalItemDiscount = quantityDiscount + promoItemDiscount;
+					double currAmount = (product.getProdPrice() * prodQuantity) - totalItemDiscount;
 					totAmount += currAmount;
+					totalDiscount += totalItemDiscount;
 
 					if (prodQuantity > 0) {
 				%>
@@ -125,24 +137,37 @@
 					<td><a
 						href="cartDetails.jsp?add=0&uid=<%=userName%>&pid=<%=product.getProdId()%>&avail=<%=product.getProdQuantity()%>&qty=<%=prodQuantity%>"><i
 							class="fa fa-minus"></i></a></td>
-					<td><%=currAmount%></td>
+					<td>
+						<%=String.format("%.2f", totalItemDiscount)%>
+						<form method="post" action="cartDetails.jsp">
+							<input type="text" name="promoCode" placeholder="Enter Promo Code"
+								style="max-width: 120px; margin-top: 5px;">
+							<input type="submit" value="Apply" style="max-width: 80px;">
+						</form>
+					</td>
+					<td><%=String.format("%.2f", currAmount)%></td>
 				</tr>
 
 				<%
-				}
+					}
 				}
 				%>
 
 				<tr style="background-color: grey; color: white;">
-					<td colspan="7" style="text-align: center;">Total Amount to
-						Pay (in Rupees)</td>
-					<td><%=totAmount%></td>
+					<td colspan="6" style="text-align: center;">Total Discount (in Rupees)</td>
+					<td><%=String.format("%.2f", totalDiscount)%></td>
+					<td></td>
+				</tr>
+				<tr style="background-color: grey; color: white;">
+					<td colspan="6" style="text-align: center;">Total Amount to Pay (in Rupees)</td>
+					<td></td>
+					<td><%=String.format("%.2f", totAmount)%></td>
 				</tr>
 				<%
 				if (totAmount != 0) {
 				%>
 				<tr style="background-color: grey; color: white;">
-					<td colspan="5" style="text-align: center;">
+					<td colspan="5" style="text-align: center;"></td>
 					<td><form method="post">
 							<button formaction="userHome.jsp"
 								style="background-color: black; color: white;">Cancel</button>
@@ -151,7 +176,6 @@
 							<button style="background-color: blue; color: white;"
 								formaction="payment.jsp?amount=<%=totAmount%>">Pay Now</button>
 						</form></td>
-
 				</tr>
 				<%
 				}
@@ -159,8 +183,7 @@
 			</tbody>
 		</table>
 	</div>
-	<!-- ENd of Product Items List -->
-
+	<!-- End of Product Items List -->
 
 	<%@ include file="footer.html"%>
 
