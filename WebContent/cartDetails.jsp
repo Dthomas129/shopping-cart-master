@@ -110,6 +110,14 @@
 						quantityDiscount = product.getProdPrice() * prodQuantity * 0.10;
 					}
 					// Apply promo code discount
+					String hold = product.getPromoCode();
+					if (promoCode != null && !promoCode.isEmpty()) {
+						// Example promo code logic (customize as needed)
+						if (promoCode.equals(hold)) {
+							promoDiscount = product.getDiscount(); // 10% discount
+						}
+					}
+					
 					double promoItemDiscount = product.getProdPrice() * prodQuantity * promoDiscount;
 					double totalItemDiscount = quantityDiscount + promoItemDiscount;
 					double currAmount = (product.getProdPrice() * prodQuantity) - totalItemDiscount;

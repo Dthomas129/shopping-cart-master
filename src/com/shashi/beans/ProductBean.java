@@ -15,6 +15,8 @@ public class ProductBean implements Serializable {
 	private String prodInfo;
 	private double prodPrice;
 	private int prodQuantity;
+	private String promoCode;
+	private double discount;
 	private InputStream prodImage;
 
 	public ProductBean(String prodId, String prodName, String prodType, String prodInfo, double prodPrice,
@@ -26,6 +28,20 @@ public class ProductBean implements Serializable {
 		this.prodInfo = prodInfo;
 		this.prodPrice = prodPrice;
 		this.prodQuantity = prodQuantity;
+		this.prodImage = prodImage;
+	}
+	
+	public ProductBean(String prodId, String prodName, String prodType, String prodInfo, double prodPrice,
+			int prodQuantity, String promoCode, double discount, InputStream prodImage) {
+		super();
+		this.prodId = prodId;
+		this.prodName = prodName;
+		this.prodType = prodType;
+		this.prodInfo = prodInfo;
+		this.prodPrice = prodPrice;
+		this.prodQuantity = prodQuantity;
+		this.promoCode = promoCode;
+		this.discount = discount;
 		this.prodImage = prodImage;
 	}
 
@@ -76,6 +92,22 @@ public class ProductBean implements Serializable {
 	public void setProdQuantity(int prodQuantity) {
 		this.prodQuantity = prodQuantity;
 	}
+	
+	public String getPromoCode() {
+		return promoCode;
+	}
+	
+	public void setPromoCode(String promoCode) {
+		this.promoCode = promoCode;
+	}
+	
+	public double getDiscount() {
+		return discount;
+	}
+	
+	public void setDiscount(double discount) {
+		this.discount = discount;
+	}
 
 	public InputStream getProdImage() {
 		return prodImage;
@@ -84,5 +116,7 @@ public class ProductBean implements Serializable {
 	public void setProdImage(InputStream prodImage) {
 		this.prodImage = prodImage;
 	}
+	
+	
 
 }

@@ -364,7 +364,9 @@ public class ProductServiceImpl implements ProductService {
 				product.setProdInfo(rs.getString(4));
 				product.setProdPrice(rs.getDouble(5));
 				product.setProdQuantity(rs.getInt(6));
-				product.setProdImage(rs.getAsciiStream(7));
+				product.setPromoCode(rs.getString(7));
+				product.setDiscount(rs.getDouble(8));
+				product.setProdImage(rs.getAsciiStream(9));
 			}
 
 		} catch (SQLException e) {
