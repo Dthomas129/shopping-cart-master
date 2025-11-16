@@ -21,7 +21,7 @@
 <body style="background-color: #E6F9E6;">
 
 	<%
-	/* Checking the user credentials*/
+	/* Checking the user credentials g*/
 	String userName = (String) session.getAttribute("username");
 	String password = (String) session.getAttribute("password");
 
