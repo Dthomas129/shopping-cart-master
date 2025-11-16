@@ -75,7 +75,8 @@
             DiscountCalculator discountCalc = new DiscountCalculator(
                     new QuantityDiscountStrategy(),
                     new PromoCodeDiscountStrategy(),
-                    new ProductDiscountStrategy()
+                    new ProductDiscountStrategy(),
+                    new BuyTwoGetOneFreeStrategy()
             );
 
             double totAmount      = 0.0;
